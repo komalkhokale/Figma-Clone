@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komal Figma.</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="header">
+        <div class="tool-group">
+            <button onclick="editor.create('rect')">Rect</button>
+            <button onclick="editor.create('text')">Text</button>
+            <button onclick="editor.create('star')">Star</button>
+            <button onclick="editor.create('line')">Line</button>
+        </div>
+
+        <div style="font-size: 11px; color: var(--text-dim); margin-left: 10px;">Canvas:</div>
+        <input type="color" id="canvas-col" oninput="editor.updateCanvas(this.value)" value="#ffffff"
+            style="width:20px; height:20px; border:none; background:none; cursor:pointer;">
+
+        <div style="flex:1"></div>
+        <button onclick="editor.exportJSON()">Export JSON</button>
+        <button onclick="editor.exportHTML()" class="btn-primary">Export HTML</button>
+        <button onclick="editor.clearAll()" style="color: var(--danger)">Reset</button>
+    </div>
+
+    <div id="workspace">
+        <div class="sidebar sidebar-left">
+            <div class="sidebar-title">Layers</div>
+            <div id="layer-list" style="overflow-y: auto;"></div>
+        </div>
+
+        <div id="canvas-area">
+            <div id="canvas"></div>
+        </div>
+
+        <div class="sidebar sidebar-right">
+            <div class="sidebar-title">Inspector</div>
+            <div id="properties-content"></div>
+        </div>
+    </div>
+
+  
+    <script src="app.js"></script>
+</body>
+
+</html>
